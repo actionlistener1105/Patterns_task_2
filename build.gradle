@@ -28,9 +28,6 @@ dependencies {
 
 test {
     useJUnitPlatform()
-    systemProperty 'selenide.headless', 'true'
-    systemProperty 'chromeoptions.args', '--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu,--window-size=1920,1080'
-    systemProperty 'user.timezone', 'Europe/Moscow'
-    systemProperty 'user.language', 'ru'
-    systemProperty 'user.country', 'RU'
+    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
+    systemProperty 'chromeoptions.prefs', System.getProperty('chromeoptions.prefs', "profile.password_manager_leak_detection=false")
 }

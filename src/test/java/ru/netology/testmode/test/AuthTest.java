@@ -19,15 +19,6 @@ class AuthTest {
 
     @BeforeEach
     void setup() {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless=new");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-        options.addArguments("--disable-gpu");
-        options.addArguments("--window-size=1920,1080");
-        Configuration.browserCapabilities = options;
-        Configuration.headless = true;
-
         open("http://localhost:9999");
     }
 
@@ -40,7 +31,8 @@ class AuthTest {
         $("[data-test-id='password'] input").setValue(registeredUser.getPassword());
         $("[data-test-id='action-login']").click();
 
-        $("h2").shouldHave(text("Личный кабинет"));
+        $("h2").shouldBe(visible);
+        $("h2").shouldHave(text("Личный кабинет")); // для этой строчки нужна проверка на видимость
     }
 
     @Test
@@ -55,6 +47,9 @@ class AuthTest {
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
                 .shouldHave(text("Ошибка!"));
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Неверно указан логин или пароль"));
     }
 
     @Test
@@ -69,6 +64,9 @@ class AuthTest {
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
                 .shouldHave(text("Ошибка!"));
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Пользователь заблокирован"));
     }
 
     @Test
@@ -84,6 +82,9 @@ class AuthTest {
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
                 .shouldHave(text("Ошибка!"));
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Неверно указан логин или пароль"));
     }
 
     @Test
@@ -99,5 +100,8 @@ class AuthTest {
         $("[data-test-id='error-notification']")
                 .shouldBe(visible)
                 .shouldHave(text("Ошибка!"));
+        $("[data-test-id='error-notification']")
+                .shouldBe(visible)
+                .shouldHave(text("Неверно указан логин или пароль"));
     }
 }
